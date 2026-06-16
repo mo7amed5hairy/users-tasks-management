@@ -72,6 +72,6 @@ class User extends Authenticatable
 
     public function getImageUrlAttribute(): string
     {
-        return $this->image ? asset('storage/' . $this->image) : asset('images/default-avatar.png');
+        return $this->image ? asset('uploads/' . $this->image) : asset('images/default-avatar.png');
     }
 }

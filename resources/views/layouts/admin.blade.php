@@ -19,9 +19,11 @@
 
   <aside class="side" id="sidebar">
     <div class="flex items-center gap-3 mb-6 px-2">
-      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white text-xl">👥</div>
+      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white p-0">
+        <img src="{{ asset('images/logo.svg') }}" alt="logo" class="w-full h-full">
+      </div>
       <div>
-        <div class="font-extrabold text-slate-900">نظام المستخدمين</div>
+        <div class="font-extrabold text-slate-900">نظام إدارة المهام</div>
         <div class="text-xs text-slate-500">لوحة التحكم</div>
       </div>
     </div>
@@ -173,10 +175,43 @@ async function fetchNotifList() {
     list.innerHTML = data.data.map(function(n) {
       var taskId = (n.data && n.data.task_id) || 0;
       var detailUrl = '{{ route('tasks.index') }}' + '/' + taskId;
+      var icon = '📋';
+      var msg = '';
+      var colorClass = 'text-sky-600';
+      var profileUrl = '{{ route('profile.show') }}';
+      switch (n.type) {
+        case 'task_submitted':
+          icon = '📤';
+          msg = 'قام <strong>' + ((n.data && n.data.user_name) || '') + '</strong> بتسليم مهمة: ';
+          break;
+        case 'task_accepted':
+          icon = '✅';
+          msg = 'تم قبول تسليم مهمتك: ';
+          colorClass = 'text-emerald-600';
+          break;
+        case 'task_rejected':
+          icon = '❌';
+          msg = 'تم رفض تسليم مهمتك: ';
+          colorClass = 'text-rose-600';
+          break;
+        case 'points_added':
+          icon = '⭐';
+          msg = 'تم إضافة <strong>' + (n.data && n.data.points || '') + '</strong> نقطة إلى رصيدك';
+          detailUrl = profileUrl;
+          break;
+        case 'points_deducted':
+          icon = '➖';
+          msg = 'تم خصم <strong>' + (n.data && n.data.points || '') + '</strong> نقطة من رصيدك';
+          detailUrl = profileUrl;
+          break;
+        default:
+          icon = '📋';
+          msg = 'تم تكليفك بمهمة: ';
+      }
       return '<div class="flex items-start gap-2 p-3 hover:bg-sky-50 border-b border-slate-50 notif-item" data-id="' + n.id + '" data-task="' + taskId + '">' +
-        '<span class="text-lg">📋</span>' +
+        '<span class="text-lg">' + icon + '</span>' +
         '<div class="flex-1 min-w-0">' +
-          '<div class="text-sm font-semibold text-slate-900">تم تكليفك بمهمة: <a href="' + detailUrl + '" class="text-sky-600 hover:underline" onclick="fetch(\'' + notifBase + '/' + n.id + '/read\', {method:\'POST\',headers:{\'X-Requested-With\':\'XMLHttpRequest\',\'X-CSRF-TOKEN\':\'' + csrfToken + '\'}}).then(function(){ fetchNotifCount(); });">' + ((n.data && n.data.title) || '') + '</a></div>' +
+          '<div class="text-sm font-semibold text-slate-900">' + msg + '<a href="' + detailUrl + '" class="notif-link ' + colorClass + ' hover:underline">' + ((n.data && n.data.points ? n.data.points + ' نقطة' : (n.data && n.data.title) || '')) + '</a></div>' +
           '<div class="text-xs text-slate-400">' + n.created_at + '</div>' +
         '</div>' +
         '<button class="text-sky-600 text-xs font-bold mark-notif-read" onclick="event.stopPropagation(); event.preventDefault(); markNotifRead(this, ' + n.id + ')" data-id="' + n.id + '">✓</button>' +
@@ -207,6 +242,29 @@ document.getElementById('markAllNotif')?.addEventListener('click', async functio
     this.style.display = 'none';
     document.getElementById('notifBadge').style.display = 'none';
   } catch(e) { console.warn('markAllNotif failed', e); }
+});
+
+// Mark notification read when clicking link, then navigate
+document.getElementById('notifList')?.addEventListener('click', async function(e) {
+  var link = e.target.closest('.notif-link');
+  if (!link) return;
+  e.preventDefault();
+  var item = link.closest('.notif-item');
+  var id = item?.dataset.id;
+  if (id) {
+    try {
+      await fetch(notifBase + '/' + id + '/read', { method: 'POST', headers: { 'X-Requested-With': 'XMLHttpRequest', 'X-CSRF-TOKEN': csrfToken } });
+    } catch(e) {}
+    item?.remove();
+    fetchNotifCount();
+    var list = document.getElementById('notifList');
+    var markBtn = document.getElementById('markAllNotif');
+    if (list && list.querySelectorAll('.notif-item').length === 0) {
+      list.innerHTML = '<div class="p-4 text-center text-sm text-slate-400">لا توجد إشعارات جديدة</div>';
+      if (markBtn) markBtn.style.display = 'none';
+    }
+  }
+  window.location.href = link.getAttribute('href');
 });
 
 // Poll for new notifications every 30s

@@ -1,0 +1,219 @@
+📋 Task & User Management System - Comprehensive Installation Guide
+
+####################################
+📋 Table of Contents
+####################################
+1. Server Requirements
+2. Local Server Installation
+3. Database Setup
+4. Environment Configuration (.env)
+5. Installing Dependencies
+6. Running the Platform
+7. File Uploads & Storage (No SSH Required)
+8. Server Settings (Hosting)
+9. Troubleshooting
+10. Contact Information
+
+####################################
+🔧 1. Server Requirements
+####################################
+
+### Server Requirements:
+- PHP 8.2 or higher
+- Composer 2.6 or higher
+- MySQL 5.7 or higher (MySQL 8.0 recommended)
+- Laravel Framework 11.x
+- Apache with mod_rewrite or Nginx
+
+### Required PHP Extensions:
+- BCMath PHP Extension
+- Ctype PHP Extension
+- Fileinfo PHP Extension
+- JSON PHP Extension
+- Mbstring PHP Extension
+- OpenSSL PHP Extension
+- PDO PHP Extension
+- Tokenizer PHP Extension
+- XML PHP Extension
+- GD PHP Extension
+
+####################################
+💻 2. Local Server Installation
+####################################
+
+### Step 2.1: Set Up Local Environment
+- Install XAMPP or Laragon
+- Start Apache and MySQL services
+
+### Step 2.2: Copy Project Files
+- Copy all project files to:
+  C:\xampp\htdocs\users-tasks-management (for XAMPP on Windows)
+  Or the appropriate path for your environment
+
+### Step 2.3: Open Project Directory
+cd users-tasks-management
+
+####################################
+🗄️ 3. Database Setup
+####################################
+
+### Step 3.1: Create New Database
+1. Open your browser and go to: http://localhost/phpmyadmin
+2. Click on "New" to create a new database
+3. Enter database name: task_management_db
+4. Choose collation: utf8mb4_unicode_ci
+5. Click "Create"
+
+### Step 3.2: Run Migrations
+- The project uses Laravel Migrations to create tables automatically
+- After configuring the .env file (see step 4), run:
+  php artisan migrate
+
+### Step 3.3: Add Default Data (Seeder)
+- To populate initial data (default admin account):
+  php artisan db:seed
+
+####################################
+⚙️ 4. Environment Configuration (.env)
+####################################
+
+### Step 4.1: Copy Environment File
+cp .env.example .env
+
+### Step 4.2: Modify Database Settings
+Open the .env file and modify the following settings:
+
+APP_NAME="Task Management System"
+APP_ENV=production
+APP_KEY=
+APP_DEBUG=false
+APP_URL=http://localhost
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=task_management_db
+DB_USERNAME=root
+DB_PASSWORD=
+
+### For help editing .env from the control panel:
+When uploading to hosting, you can edit the .env file via:
+- File Manager in cPanel
+- Or via FTP using FileZilla
+- Look for the .env file in the main project folder
+
+####################################
+📦 5. Installing Dependencies
+####################################
+
+### Step 5.1: Install PHP Dependencies
+composer install --no-dev
+
+### Step 5.2: Generate Application Key
+php artisan key:generate
+
+### Step 5.3: Optimize Performance
+php artisan optimize
+
+####################################
+🚀 6. Running the Platform
+####################################
+
+### Option 1: Using Laravel Built-in Server (Development)
+php artisan serve
+Then open your browser at: http://localhost:8000
+
+### Option 2: Using Apache (Production)
+1. Make sure Apache is running
+2. Open your browser at: http://localhost/users-tasks-management/public
+
+####################################
+📤 7. File Uploads & Storage (No SSH Required)
+####################################
+
+### Important: This project does NOT require php artisan storage:link
+
+Because storage is directed to the public/uploads folder instead of storage/app/public.
+All uploaded files (user images, task attachments) are saved directly to:
+
+public/uploads/users/
+public/uploads/task-attachments/
+
+This solution ensures files work immediately without needing a symbolic link,
+making it ideal for free hosting plans that do not provide SSH access.
+
+####################################
+🔧 8. Server Settings (Hosting)
+####################################
+
+### 8.1 Apache Settings (.htaccess)
+The .htaccess file is already available in the public/ folder
+and handles requests correctly.
+
+### 8.2 Folder Permissions
+For shared hosting, make sure the following folders are writable:
+- storage/
+- bootstrap/cache/
+- public/uploads/
+
+You can set permissions via:
+- cPanel File Manager → select folder → Properties
+- Or via FTP → right-click → CHMOD → 755
+
+### 8.3 Hiding /public from URL (Hosting)
+For direct access without /public in the URL:
+- Place project files in public_html
+- Move the contents of the public/ folder to public_html/
+- Modify index.php paths to work with the new path
+
+####################################
+🐛 9. Troubleshooting
+####################################
+
+### Issue 1: White Screen
+- Make sure MySQL is running
+- Verify database credentials in .env file
+- Run: php artisan key:generate
+- Check folder permissions
+
+### Issue 2: 404 Error
+- Make sure mod_rewrite is enabled in Apache
+- Ensure .htaccess file exists in the public/ folder
+
+### Issue 3: File Upload Error
+- Ensure public/uploads/ folder exists with write permissions
+- Make sure users/ and task-attachments/ folders exist inside uploads/
+
+### Issue 4: Database Error
+- Ensure the database was imported correctly
+- Check connection details in .env file
+
+### Issue 5: 500 Internal Server Error
+- Check .env file and presence of APP_KEY
+- Ensure all dependencies are installed: composer install
+
+####################################
+📞 10. Contact Information
+####################################
+
+### Technical Support & Customization:
+- This system was developed by [Developer Name]
+- Contact: [Email Address]
+
+### Default Login Credentials:
+- Admin account: admin@admin.com
+- Password: password
+
+### Important Notes:
+- Please change the default password after first login
+- Keep a regular database backup
+- Make sure to update the system and dependencies periodically
+
+####################################
+🎯 Conclusion
+####################################
+
+This guide has been prepared to facilitate the installation process.
+If you encounter any issue, contact the technical support team.
+
+All Rights Reserved © 2026

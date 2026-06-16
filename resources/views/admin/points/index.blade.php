@@ -43,7 +43,7 @@
           <select class="input" name="task_id" id="taskSelect">
             <option value="">-- بدون مهمة --</option>
             @foreach($tasks as $t)
-            <option value="{{ $t->id }}" data-user="{{ $t->user_id }}">{{ $t->title }}</option>
+            <option value="{{ $t->id }}" data-user="{{ $t->user_id }}" data-status="{{ $t->status }}">{{ $t->title }} @if($t->status === 'completed')✅ @else❌ @endif</option>
             @endforeach
           </select>
         </div>

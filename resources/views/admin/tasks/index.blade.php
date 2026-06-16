@@ -64,12 +64,18 @@
             @else
               <span class="pill pill-rose">غير مكتملة</span>
             @endif
+            @if($task->isSubmitted() && !$task->isResponded())
+              <div class="mt-1"><span class="pill pill-violet text-xs">بانتظار المراجعة</span></div>
+            @endif
           </td>
           <td class="text-xs text-slate-500">{{ $task->created_at->format('Y/m/d') }}</td>
           <td>
             <div class="flex gap-1">
               <a href="{{ route('tasks.show', $task) }}" class="btn btn-ghost py-1 px-2 text-xs">👁️</a>
               <button class="btn btn-ghost py-1 px-2 text-xs" data-modal="editTaskModal{{ $task->id }}">✏️</button>
+              @if($task->isSubmitted() && !$task->isResponded())
+              <button class="btn btn-success py-1 px-2 text-xs" data-modal="reviewTaskModal{{ $task->id }}">📝 مراجعة</button>
+              @endif
               <button class="btn btn-danger py-1 px-2 text-xs"
                 data-delete="{{ route('admin.tasks.destroy', $task) }}"
                 data-name="{{ $task->title }}">🗑️</button>
@@ -125,6 +131,73 @@
   </div>
 </div>
 
+{{-- Review & Respond Modals --}}
+@foreach($tasks as $task)
+@if($task->isSubmitted() && !$task->isResponded())
+<div class="modal-overlay" id="reviewTaskModal{{ $task->id }}">
+  <div class="modal-content p-6 max-w-2xl">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="text-lg font-extrabold text-slate-900">📝 مراجعة تسليم: {{ $task->title }}</h3>
+      <button class="text-slate-400 hover:text-slate-600 text-xl" data-modal-close>&times;</button>
+    </div>
+
+    {{-- Submission Details --}}
+    <div class="bg-amber-50 rounded-xl p-4 mb-5">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="font-bold text-slate-900">{{ $task->user->name }}</span>
+        <span class="text-xs text-slate-400">{{ $task->submitted_at->diffForHumans() }}</span>
+      </div>
+      @if($task->submission_notes)
+      <div class="mb-3">
+        <span class="text-xs text-slate-500 block mb-1">ملاحظات التسليم:</span>
+        <div class="text-slate-700 whitespace-pre-wrap leading-6">{{ $task->submission_notes }}</div>
+      </div>
+      @endif
+      @if($task->submissionAttachments->count() > 0)
+      <div>
+        <span class="text-xs text-slate-500 block mb-1">مرفقات التسليم:</span>
+        <div class="flex flex-wrap gap-2">
+          @foreach($task->submissionAttachments as $att)
+          <a href="{{ asset('uploads/' . $att->file_path) }}" target="_blank" class="pill pill-amber text-sm no-underline">
+            📎 {{ $att->original_name }}
+          </a>
+          @endforeach
+        </div>
+      </div>
+      @endif
+    </div>
+
+    {{-- Response Form --}}
+    <form data-ajax="true" action="{{ route('admin.tasks.respond', $task) }}" method="POST" enctype="multipart/form-data">
+      @csrf
+      <div class="space-y-4">
+        <div>
+          <label class="label">قرار المراجعة</label>
+          <select class="input" name="admin_response" required>
+            <option value="">-- اختر القرار --</option>
+            <option value="accepted">✅ قبول</option>
+            <option value="rejected">❌ رفض</option>
+          </select>
+        </div>
+        <div>
+          <label class="label">الملاحظات</label>
+          <textarea class="input" name="admin_notes" rows="4" placeholder="اكتب ملاحظاتك حول التسليم..."></textarea>
+        </div>
+        <div>
+          <label class="label">إرفاق ملفات</label>
+          <input class="input" type="file" name="attachments[]" multiple accept="image/*,.pdf,.doc,.docx,.zip">
+        </div>
+      </div>
+      <div class="flex gap-2 mt-5 justify-end">
+        <button type="button" class="btn btn-ghost" data-modal-close>إلغاء</button>
+        <button type="submit" class="btn btn-primary">💾 إرسال الرد</button>
+      </div>
+    </form>
+  </div>
+</div>
+@endif
+@endforeach
+
 {{-- Edit Task Modals --}}
 @foreach($tasks as $task)
 <div class="modal-overlay" id="editTaskModal{{ $task->id }}">
@@ -166,7 +239,7 @@
           <label class="label">المرفقات الحالية</label>
           <div class="flex flex-wrap gap-2">
             @foreach($task->attachments as $att)
-            <a href="{{ asset('storage/' . $att->file_path) }}" target="_blank" class="pill pill-blue text-sm no-underline">
+            <a href="{{ asset('uploads/' . $att->file_path) }}" target="_blank" class="pill pill-blue text-sm no-underline">
               📎 {{ $att->original_name }}
             </a>
             @endforeach

@@ -21,12 +21,41 @@
         @forelse($notifications as $notification)
         <tr class="{{ $notification->read_at ? 'opacity-60' : '' }}">
           <td>
-            @if($notification->type === 'task_assigned') 📋 @else 🔔 @endif
+            @if($notification->type === 'task_assigned') 📋
+            @elseif($notification->type === 'task_submitted') 📤
+            @elseif($notification->type === 'task_accepted') ✅
+            @elseif($notification->type === 'task_rejected') ❌
+            @elseif($notification->type === 'points_added') ⭐
+            @elseif($notification->type === 'points_deducted') ➖
+            @else 🔔
+            @endif
           </td>
           <td>
             <div class="font-semibold">
               @if($notification->type === 'task_assigned')
-                تم تكليفك بمهمة: <a href="{{ route('tasks.show', $notification->data['task_id'] ?? 0) }}" class="text-sky-600 hover:underline" onclick="markRead({{ $notification->id }})">{{ $notification->data['title'] ?? '' }}</a>
+                تم تكليفك بمهمة: <a href="{{ route('tasks.show', $notification->data['task_id'] ?? 0) }}" class="notif-link text-sky-600 hover:underline" data-id="{{ $notification->id }}">{{ $notification->data['title'] ?? '' }}</a>
+              @elseif($notification->type === 'task_submitted')
+                قام <strong>{{ $notification->data['user_name'] ?? '' }}</strong> بتسليم مهمة: <a href="{{ route('tasks.show', $notification->data['task_id'] ?? 0) }}" class="notif-link text-sky-600 hover:underline" data-id="{{ $notification->id }}">{{ $notification->data['title'] ?? '' }}</a>
+              @elseif($notification->type === 'task_accepted')
+                ✅ تم قبول تسليم مهمتك: <a href="{{ route('tasks.show', $notification->data['task_id'] ?? 0) }}" class="notif-link text-emerald-600 hover:underline" data-id="{{ $notification->id }}">{{ $notification->data['title'] ?? '' }}</a>
+              @elseif($notification->type === 'task_rejected')
+                ❌ تم رفض تسليم مهمتك: <a href="{{ route('tasks.show', $notification->data['task_id'] ?? 0) }}" class="notif-link text-rose-600 hover:underline" data-id="{{ $notification->id }}">{{ $notification->data['title'] ?? '' }}</a>
+                @if(!empty($notification->data['admin_notes']))
+                  <div class="text-xs text-slate-500 mt-1">ملاحظات: {{ Str::limit($notification->data['admin_notes'], 100) }}</div>
+                @endif
+              @elseif($notification->type === 'points_added')
+                ⭐ تم إضافة <strong>{{ $notification->data['points'] }}</strong> نقطة إلى رصيدك بواسطة {{ $notification->data['admin_name'] ?? 'المدير' }}
+                @if(!empty($notification->data['reason']))
+                  <div class="text-xs text-slate-500 mt-1">السبب: {{ $notification->data['reason'] }}</div>
+                @endif
+                @if(!empty($notification->data['task_title']))
+                  <div class="text-xs text-slate-500 mt-1">عن المهمة: {{ $notification->data['task_title'] }}</div>
+                @endif
+              @elseif($notification->type === 'points_deducted')
+                ➖ تم خصم <strong>{{ $notification->data['points'] }}</strong> نقطة من رصيدك بواسطة {{ $notification->data['admin_name'] ?? 'المدير' }}
+                @if(!empty($notification->data['reason']))
+                  <div class="text-xs text-slate-500 mt-1">السبب: {{ $notification->data['reason'] }}</div>
+                @endif
               @else
                 {{ $notification->data['message'] ?? 'إشعار' }}
               @endif
@@ -60,9 +89,19 @@
 var notifBase = '{{ route('notifications.index') }}'.replace(/\/+$/, '');
 var csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
 
-function markRead(id) {
-  fetch(notifBase + '/' + id + '/read', { method: 'POST', headers: { 'X-Requested-With': 'XMLHttpRequest', 'X-CSRF-TOKEN': csrfToken } }).catch(function(){});
-}
+// Mark notification read when clicking link, then navigate
+document.addEventListener('click', async function(e) {
+  var link = e.target.closest('.notif-link');
+  if (!link) return;
+  e.preventDefault();
+  var id = link.dataset.id;
+  if (id) {
+    try {
+      await fetch(notifBase + '/' + id + '/read', { method: 'POST', headers: { 'X-Requested-With': 'XMLHttpRequest', 'X-CSRF-TOKEN': csrfToken } });
+    } catch(e) {}
+  }
+  window.location.href = link.getAttribute('href');
+});
 
 $(document).ready(function() {
   $('#notificationsTable').DataTable({

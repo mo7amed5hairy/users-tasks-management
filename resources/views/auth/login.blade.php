@@ -11,7 +11,9 @@
 <body class="flex items-center justify-center p-6" style="min-height:100vh">
   <div class="card w-full max-w-md p-8">
     <div class="flex flex-col items-center text-center mb-6">
-      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white text-3xl shadow-lg">👥</div>
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white shadow-lg p-1">
+        <img src="{{ asset('images/logo.svg') }}" alt="logo" class="w-full h-full">
+      </div>
       <h1 class="text-2xl font-extrabold mt-4 text-slate-900">{{ config('app.name') }}</h1>
       <p class="text-slate-500 text-sm mt-1">تسجيل الدخول</p>
     </div>
@@ -38,7 +40,7 @@
     </div>
 
     <div class="mt-4 p-3 bg-sky-50 border border-sky-100 rounded-xl text-xs text-sky-800 leading-6">
-      🛡️ قم بالتسجيل لتتمكن من الدخول الى النظام
+      🛡️ قم بتسجيل الدخول لإدارة مهامك ومتابعتها
     </div>
 	
 	  <div style="display:none;" class="mt-4 p-3 bg-sky-50 border border-sky-100 rounded-xl text-xs text-sky-800 leading-6">

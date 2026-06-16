@@ -47,6 +47,7 @@
   {{-- Top Users by Points --}}
   <div class="card p-5">
     <h2 class="text-lg font-extrabold text-slate-900 mb-4">🏆 أكثر المستخدمين نقاطاً</h2>
+    @if($top_users->count() > 0)
     <table class="data w-full" id="topUsersTable">
       <thead>
         <tr>
@@ -56,7 +57,7 @@
         </tr>
       </thead>
       <tbody>
-        @forelse($top_users as $index => $user)
+        @foreach($top_users as $index => $user)
         <tr>
           <td>{{ $index + 1 }}</td>
           <td class="flex items-center gap-2">
@@ -71,16 +72,18 @@
           </td>
           <td><span class="pill pill-amber">{{ number_format($user->points) }} نقطة</span></td>
         </tr>
-        @empty
-        <tr><td colspan="3" class="text-center text-slate-400 py-6">لا يوجد مستخدمين بعد</td></tr>
-        @endforelse
+        @endforeach
       </tbody>
     </table>
+    @else
+    <div class="text-center text-slate-400 py-6">لا يوجد مستخدمين بعد</div>
+    @endif
   </div>
 
   {{-- Recent Transactions --}}
   <div class="card p-5">
     <h2 class="text-lg font-extrabold text-slate-900 mb-4">📋 آخر المعاملات</h2>
+    @if($recent_transactions->count() > 0)
     <div class="table-wrap">
       <table class="data" id="recentTransactionsTable">
         <thead>
@@ -92,7 +95,7 @@
           </tr>
         </thead>
         <tbody>
-          @forelse($recent_transactions as $t)
+          @foreach($recent_transactions as $t)
           <tr>
             <td class="font-semibold">{{ $t->user->name }}</td>
             <td>{{ $t->points }}</td>
@@ -105,12 +108,13 @@
             </td>
             <td class="text-slate-500 text-xs">{{ $t->created_at->diffForHumans() }}</td>
           </tr>
-          @empty
-          <tr><td colspan="4" class="text-center text-slate-400 py-6">لا توجد معاملات بعد</td></tr>
-          @endforelse
+          @endforeach
         </tbody>
       </table>
     </div>
+    @else
+    <div class="text-center text-slate-400 py-6">لا توجد معاملات بعد</div>
+    @endif
   </div>
 </div>
 

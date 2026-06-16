@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#e8ecf1"/>
+      <stop offset="100%" style="stop-color:#ffffff"/>
+    </linearGradient>
+    <linearGradient id="header" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#2c3e50"/>
+      <stop offset="100%" style="stop-color:#34495e"/>
+    </linearGradient>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect x="30" y="20" width="740" height="460" rx="10" ry="10" fill="#fff" filter="url(#shadow)"/>
+  <rect x="30" y="20" width="740" height="50" rx="10" ry="10" fill="url(#header)"/>
+  <rect x="30" y="60" width="740" height="10" fill="url(#header)"/>
+  <circle cx="55" cy="45" r="6" fill="#ff5f56"/>
+  <circle cx="75" cy="45" r="6" fill="#ffbd2e"/>
+  <circle cx="95" cy="45" r="6" fill="#27c93f"/>
+  <text x="400" y="52" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#ffffff" text-anchor="middle">الخطوة 13: إدارة المهام - إضافة مهمة</text>
+  <text x="400" y="100" font-family="Arial, sans-serif" font-size="14" fill="#7f8c8d" text-anchor="middle">إضافة مهمة جديدة للمستخدمين</text>
+  <rect x="60" y="115" width="350" height="310" rx="5" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>
+  <rect x="60" y="115" width="350" height="35" rx="5" fill="#e67e22"/>
+  <rect x="60" y="140" width="350" height="10" fill="#e67e22"/>
+  <text x="235" y="138" font-family="Arial, sans-serif" font-size="12" fill="#fff" text-anchor="middle" font-weight="bold">إضافة مهمة جديدة</text>
+  <text x="80" y="175" font-family="Arial, sans-serif" font-size="11" fill="#555">عنوان المهمة</text>
+  <rect x="80" y="183" width="310" height="28" rx="4" fill="#fff" stroke="#ccc" stroke-width="1"/>
+  <text x="90" y="202" font-family="Arial, sans-serif" font-size="11" fill="#aaa">تصميم واجهة المستخدم</text>
+  <text x="80" y="228" font-family="Arial, sans-serif" font-size="11" fill="#555">الوصف</text>
+  <rect x="80" y="236" width="310" height="55" rx="4" fill="#fff" stroke="#ccc" stroke-width="1"/>
+  <text x="90" y="258" font-family="Arial, sans-serif" font-size="11" fill="#aaa">قم بتصميم واجهة المستخدم الرئيسية...</text>
+  <text x="80" y="308" font-family="Arial, sans-serif" font-size="11" fill="#555">نقاط المهمة</text>
+  <rect x="80" y="316" width="100" height="28" rx="4" fill="#fff" stroke="#ccc" stroke-width="1"/>
+  <text x="90" y="335" font-family="Arial, sans-serif" font-size="11" fill="#555">50</text>
+  <text x="80" y="362" font-family="Arial, sans-serif" font-size="11" fill="#555">المستخدم المستهدف</text>
+  <rect x="80" y="370" width="310" height="28" rx="4" fill="#fff" stroke="#ccc" stroke-width="1"/>
+  <text x="90" y="389" font-family="Arial, sans-serif" font-size="11" fill="#555">جميع المستخدمين</text>
+  <rect x="80" y="385" width="310" height="35" rx="5" fill="#e67e22"/>
+  <text x="235" y="408" font-family="Arial, sans-serif" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">💾 حفظ المهمة</text>
+  <rect x="430" y="115" width="310" height="310" rx="5" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>
+  <rect x="430" y="115" width="310" height="35" rx="5" fill="#2c3e50"/>
+  <rect x="430" y="140" width="310" height="10" fill="#2c3e50"/>
+  <text x="585" y="138" font-family="Arial, sans-serif" font-size="12" fill="#fff" text-anchor="middle" font-weight="bold">قائمة المهام</text>
+  <rect x="445" y="163" width="280" height="28" rx="3" fill="#fff" stroke="#e0e0e0" stroke-width="1"/>
+  <text x="455" y="182" font-family="Arial, sans-serif" font-size="10" fill="#555">تصميم واجهة المستخدم</text>
+  <circle cx="700" cy="178" r="5" fill="#f39c12"/>
+  <rect x="445" y="195" width="280" height="28" rx="3" fill="#fff" stroke="#e0e0e0" stroke-width="1"/>
+  <text x="455" y="214" font-family="Arial, sans-serif" font-size="10" fill="#555">تقرير الأسبوع الأول</text>
+  <circle cx="700" cy="210" r="5" fill="#27ae60"/>
+  <rect x="445" y="227" width="280" height="28" rx="3" fill="#fff" stroke="#e0e0e0" stroke-width="1"/>
+  <text x="455" y="246" font-family="Arial, sans-serif" font-size="10" fill="#555">قاعدة البيانات - ERD</text>
+  <circle cx="700" cy="242" r="5" fill="#e74c3c"/>
+  <rect x="445" y="259" width="280" height="28" rx="3" fill="#fff" stroke="#e0e0e0" stroke-width="1"/>
+  <text x="455" y="278" font-family="Arial, sans-serif" font-size="10" fill="#555">اختبار النظام</text>
+  <circle cx="700" cy="274" r="5" fill="#95a5a6"/>
+  <rect x="445" y="291" width="280" height="28" rx="3" fill="#fff" stroke="#e0e0e0" stroke-width="1"/>
+  <text x="455" y="310" font-family="Arial, sans-serif" font-size="10" fill="#555">تسليم المشروع النهائي</text>
+  <circle cx="700" cy="306" r="5" fill="#f39c12"/>
+  <rect x="60" y="440" width="680" height="25" rx="4" fill="#e67e22" opacity="0.1"/>
+  <text x="400" y="457" font-family="Arial, sans-serif" font-size="11" fill="#e67e22" text-anchor="middle">📋 إضافة مهمة جديدة مع تحديد النقاط والمستخدم المستهدف</text>
+</svg>

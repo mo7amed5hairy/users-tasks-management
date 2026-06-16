@@ -21,7 +21,7 @@ class DashboardController extends Controller
         ];
 
         $recent_users = User::latest()->take(5)->get();
-        $top_users = User::orderBy('points', 'desc')->take(5)->get();
+        $top_users = User::where('role', '!=', 'admin')->orderBy('points', 'desc')->take(5)->get();
         $recent_transactions = PointsTransaction::with('user', 'creator')
             ->latest()
             ->take(10)

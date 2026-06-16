@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#e8ecf1"/>
+      <stop offset="100%" style="stop-color:#ffffff"/>
+    </linearGradient>
+    <linearGradient id="header" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#2c3e50"/>
+      <stop offset="100%" style="stop-color:#34495e"/>
+    </linearGradient>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect x="30" y="20" width="740" height="460" rx="10" ry="10" fill="#fff" filter="url(#shadow)"/>
+  <rect x="30" y="20" width="740" height="50" rx="10" ry="10" fill="url(#header)"/>
+  <rect x="30" y="60" width="740" height="10" fill="url(#header)"/>
+  <circle cx="55" cy="45" r="6" fill="#ff5f56"/>
+  <circle cx="75" cy="45" r="6" fill="#ffbd2e"/>
+  <circle cx="95" cy="45" r="6" fill="#27c93f"/>
+  <text x="400" y="52" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#ffffff" text-anchor="middle">الخطوة 19: تسليم المهمة</text>
+  <text x="400" y="100" font-family="Arial, sans-serif" font-size="14" fill="#7f8c8d" text-anchor="middle">تقديم ملف المهمة بعد الانتهاء منها</text>
+  <rect x="60" y="115" width="680" height="50" rx="5" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>
+  <text x="80" y="140" font-family="Arial, sans-serif" font-size="14" fill="#2c3e50" font-weight="bold">تصميم واجهة المستخدم</text>
+  <text x="80" y="158" font-family="Arial, sans-serif" font-size="11" fill="#7f8c8d">50 نقطة • آخر موعد للتسليم: 2026-06-20</text>
+  <rect x="60" y="175" width="680" height="200" rx="5" fill="#fff" stroke="#ddd" stroke-width="1"/>
+  <text x="80" y="200" font-family="Arial, sans-serif" font-size="13" fill="#2c3e50" font-weight="bold">تفاصيل المهمة</text>
+  <rect x="80" y="215" width="640" height="50" rx="4" fill="#f0f2f5"/>
+  <text x="100" y="235" font-family="Arial, sans-serif" font-size="11" fill="#555">قم بتصميم واجهة مستخدم متكاملة لنظام إدارة</text>
+  <text x="100" y="253" font-family="Arial, sans-serif" font-size="11" fill="#555">المهام باستخدام HTML و CSS و JavaScript</text>
+  <text x="80" y="290" font-family="Arial, sans-serif" font-size="12" fill="#2c3e50" font-weight="bold">رفع ملف التسليم</text>
+  <rect x="80" y="305" width="640" height="55" rx="5" fill="#e8f4fd" stroke="#3498db" stroke-width="1" stroke-dasharray="5,5"/>
+  <text x="400" y="330" font-family="Arial, sans-serif" font-size="12" fill="#3498db" text-anchor="middle">📎 اسحب الملف هنا أو اضغط للرفع</text>
+  <text x="400" y="348" font-family="Arial, sans-serif" font-size="10" fill="#7f8c8d" text-anchor="middle">يدعم: ZIP, PDF, DOC, PNG, JPG (حتى 10MB)</text>
+  <rect x="80" y="380" width="640" height="35" rx="5" fill="#27ae60"/>
+  <text x="400" y="403" font-family="Arial, sans-serif" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">📤 تسليم المهمة</text>
+  <rect x="60" y="440" width="680" height="25" rx="4" fill="#27ae60" opacity="0.1"/>
+  <text x="400" y="457" font-family="Arial, sans-serif" font-size="11" fill="#27ae60" text-anchor="middle">✅ بعد التسليم، ستظهر المهمة في قائمة انتظار المراجعة</text>
+</svg>

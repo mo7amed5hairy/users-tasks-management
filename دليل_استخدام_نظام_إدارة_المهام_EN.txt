@@ -1,0 +1,227 @@
+📋 Task & User Management System - Comprehensive Usage Guide
+
+####################################
+📋 Table of Contents
+####################################
+1. Introduction to the System
+2. Login
+3. Main Dashboard
+4. User Management
+5. Task Management
+6. Points System
+7. Task Submission & Review
+8. Notifications
+9. Profile
+10. Frequently Asked Questions
+
+####################################
+🌟 1. Introduction
+####################################
+
+The Task & User Management System is an integrated platform designed to:
+- Assign tasks to users and track their completion
+- Manage users and permissions
+- Add and deduct points to incentivize achievement
+- Submit tasks electronically with reply and review capabilities
+- Instant notifications for all parties
+
+### User Types:
+1. Admin - Full access to all system parts
+2. User - Can view and submit their tasks
+
+####################################
+🔐 2. Login
+####################################
+
+### Step 1: Open Login Page
+- Open your browser and go to the system URL
+- The login page will appear
+
+### Step 2: Enter Credentials
+- Email: Enter your registered email
+- Password: Enter your password
+- Check "Remember Me" to stay logged in
+
+### Step 3: Login
+- Click the "Login" button
+- You will be redirected to your dashboard based on your permissions
+
+####################################
+📊 3. Main Dashboard
+####################################
+
+### For Admin:
+Displays:
+- Quick statistics: user count, points, tasks
+- Top users by points (excluding admins)
+- Latest transactions
+- Quick actions to access sections
+
+### For User:
+Displays:
+- Points balance (positive, negative, difference)
+- Latest points transactions
+- Task statistics (total, completed, remaining)
+- Account information
+
+####################################
+👥 4. User Management (Admin)
+####################################
+
+### View Users:
+- Go to sidebar → "User Management"
+- A table of all registered users appears
+- You can search and filter
+
+### Add New User:
+- Click "➕ New User"
+- Fill in: name, email, phone, password
+- Choose role (Admin / User)
+- Click "💾 Save"
+
+### Edit User:
+- Click "✏️" next to the desired user
+- Modify the required data
+- Click "💾 Update"
+
+### Delete User:
+- Click "🗑️" next to the user
+- Confirm deletion
+
+####################################
+📋 5. Task Management
+####################################
+
+### For Admin - Add New Task:
+1. Go to sidebar → "Tasks"
+2. Click "➕ New Task"
+3. Select the assigned user
+4. Enter task title and description
+5. Attach supporting files (images, PDF, etc.)
+6. Click "💾 Save"
+7. The user will be notified immediately of the new task
+
+### For User - View Tasks:
+- Go to sidebar → "My Tasks"
+- A list of all assigned tasks appears
+- Statuses: Assigned ✅ Completed ❌ Incomplete
+
+####################################
+📤 6. Task Submission & Review
+####################################
+
+### For User - Submit Task:
+1. Open the task details page
+2. Click "📤 Submit Task"
+3. Write completion notes (what did you accomplish?)
+4. Attach supporting files (optional)
+5. Click "✅ Finish & Submit"
+6. The admin will be notified immediately
+
+### For Admin - Review Submission:
+1. Notifications will appear showing the user submitted the task
+2. Open the task page or go to the tasks list
+3. Click "📝 Review"
+4. Review user notes and attachments
+5. Choose decision: "✅ Accept" or "❌ Reject"
+6. Write your notes (for rejection: state reasons and required changes)
+7. Attach files (optional)
+8. Click "💾 Send Reply"
+9. The user will be notified of the response
+
+### After Acceptance:
+- The task status changes to "Completed"
+- Admin can add points to the user for the achievement
+
+### After Rejection:
+- The task status changes to "Incomplete"
+- The user can see rejection notes and resubmit
+
+####################################
+⭐ 7. Points System
+####################################
+
+### For Admin - Add/Deduct Points:
+1. Go to sidebar → "Points System"
+2. Select the user
+3. Enter the number of points
+4. Choose type: "➕ Add" or "➖ Deduct"
+5. Select related task (optional) - only completed tasks
+6. Enter reason (optional)
+7. Click "⭐ Execute"
+
+### For User - View Points:
+- On the homepage, you will see:
+  - ✅ Positive points: total received
+  - ❌ Negative points: total deducted
+  - ⭐ My points: the difference (your current balance)
+
+### Important Notes:
+- Points cannot be added to an incomplete task
+- Points cannot be added to a task that already has points
+- The user receives a notification when points are added or deducted
+
+####################################
+🔔 8. Notifications
+####################################
+
+### Notification Types:
+- 📋 New task assignment (for user)
+- 📤 Task submission (for admin)
+- ✅ Task submission accepted (for user)
+- ❌ Task submission rejected (for user)
+- ⭐ Points added (for user)
+- ➖ Points deducted (for user)
+
+### How to Use Notifications:
+- Dropdown in the top bar: shows latest 5 unread notifications
+- Clicking a notification: marks it as read and takes you to the relevant page
+- All Notifications page: from sidebar → "Notifications"
+- "Mark All as Read" button: to read all notifications at once
+- "✓" button: to mark a single notification as read
+
+####################################
+👤 9. Profile
+####################################
+
+### View Profile:
+- Go to sidebar → "Profile"
+- Displays: picture, name, email, phone, address, registration date
+
+### Edit Data:
+- Click "✏️ Edit Data"
+- Can edit: profile picture, name, email, phone, address
+- Social media links
+- Click "💾 Save"
+
+####################################
+❓ 10. Frequently Asked Questions
+####################################
+
+### Q: Can I use the system on free hosting?
+A: Yes, the system does not require SSH or php artisan storage:link.
+    Files are uploaded directly to public/uploads/.
+
+### Q: Is there a mobile app?
+A: No, the system is a responsive web application that works on all devices.
+
+### Q: How do I know if the user saw the task?
+A: The system sends an instant notification when the user is assigned a task.
+
+### Q: Can I add more than one admin?
+A: Yes, you can set any user as an admin from the User Management page.
+
+### Q: What happens to attachments when a task is deleted?
+A: All attachments related to the task are automatically deleted.
+
+### Q: Can a deleted task be restored?
+A: No, deletion is permanent. It is recommended to take a database backup.
+
+####################################
+🎯 Conclusion
+####################################
+
+The Task & User Management System is designed to be simple and practical.
+For inquiries or suggestions, contact the support team.
+
+All Rights Reserved © 2026

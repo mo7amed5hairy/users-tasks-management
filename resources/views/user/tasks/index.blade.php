@@ -48,7 +48,7 @@
           <td class="text-slate-600">{{ $task->creator->name }}</td>
           <td>
             @if($task->attachments->count() > 0)
-              <a href="{{ asset('storage/' . $task->attachments->first()->file_path) }}" target="_blank" class="pill pill-blue text-xs no-underline">📎 {{ $task->attachments->count() }}</a>
+              <a href="{{ asset('uploads/' . $task->attachments->first()->file_path) }}" target="_blank" class="pill pill-blue text-xs no-underline">📎 {{ $task->attachments->count() }}</a>
             @else
               <span class="text-slate-400">—</span>
             @endif

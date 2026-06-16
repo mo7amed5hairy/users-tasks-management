@@ -7,11 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class TaskAttachment extends Model
 {
-    protected $fillable = [
-        'task_id',
-        'file_path',
-        'original_name',
-    ];
+    protected $fillable = ['task_id', 'type', 'file_path', 'original_name'];
 
     public function task(): BelongsTo
     {

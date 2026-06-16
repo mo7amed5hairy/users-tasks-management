@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#e8ecf1"/>
+      <stop offset="100%" style="stop-color:#ffffff"/>
+    </linearGradient>
+    <linearGradient id="header" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#2c3e50"/>
+      <stop offset="100%" style="stop-color:#34495e"/>
+    </linearGradient>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect x="30" y="20" width="740" height="460" rx="10" ry="10" fill="#fff" filter="url(#shadow)"/>
+  <rect x="30" y="20" width="740" height="50" rx="10" ry="10" fill="url(#header)"/>
+  <rect x="30" y="60" width="740" height="10" fill="url(#header)"/>
+  <circle cx="55" cy="45" r="6" fill="#ff5f56"/>
+  <circle cx="75" cy="45" r="6" fill="#ffbd2e"/>
+  <circle cx="95" cy="45" r="6" fill="#27c93f"/>
+  <text x="400" y="52" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#ffffff" text-anchor="middle">الخطوة 18: الصفحة الرئيسية للمستخدم</text>
+  <text x="400" y="100" font-family="Arial, sans-serif" font-size="14" fill="#7f8c8d" text-anchor="middle">الصفحة الرئيسية للمستخدم بعد تسجيل الدخول</text>
+  <rect x="60" y="115" width="680" height="310" rx="10" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>
+  <rect x="60" y="115" width="680" height="50" rx="10" fill="#fff" stroke="#ddd" stroke-width="1"/>
+  <rect x="60" y="155" width="680" height="10" fill="#fff"/>
+  <text x="80" y="148" font-family="Arial, sans-serif" font-size="14" fill="#2c3e50" font-weight="bold">نظام إدارة المهام</text>
+  <rect x="480" y="126" width="80" height="28" rx="4" fill="#3498db"/>
+  <text x="520" y="145" font-family="Arial, sans-serif" font-size="10" fill="#fff" text-anchor="middle">الملف الشخصي</text>
+  <rect x="570" y="126" width="80" height="28" rx="4" fill="#e74c3c"/>
+  <text x="610" y="145" font-family="Arial, sans-serif" font-size="10" fill="#fff" text-anchor="middle">تسجيل خروج</text>
+  <rect x="660" y="128" width="60" height="24" rx="12" fill="#f1c40f"/>
+  <text x="690" y="145" font-family="Arial, sans-serif" font-size="9" fill="#fff" text-anchor="middle">150 🏆</text>
+  <rect x="80" y="180" width="640" height="55" rx="5" fill="#fff" stroke="#e0e0e0" stroke-width="1"/>
+  <text x="100" y="200" font-family="Arial, sans-serif" font-size="13" fill="#2c3e50" font-weight="bold">مرحباً بك، أحمد! 👋</text>
+  <text x="100" y="220" font-family="Arial, sans-serif" font-size="11" fill="#7f8c8d">لديك 3 مهام متاحة و 2 في انتظار المراجعة</text>
+  <rect x="80" y="245" width="310" height="80" rx="5" fill="#fff" stroke="#e0e0e0" stroke-width="1"/>
+  <rect x="100" y="260" width="270" height="22" rx="3" fill="#f8f9fa"/>
+  <text x="110" y="276" font-family="Arial, sans-serif" font-size="11" fill="#2c3e50" font-weight="bold">تصميم واجهة المستخدم</text>
+  <text x="300" y="276" font-family="Arial, sans-serif" font-size="10" fill="#27ae60">50 نقطة</text>
+  <rect x="100" y="288" width="270" height="22" rx="3" fill="#f8f9fa"/>
+  <text x="110" y="304" font-family="Arial, sans-serif" font-size="11" fill="#2c3e50" font-weight="bold">اختبار النظام</text>
+  <text x="300" y="304" font-family="Arial, sans-serif" font-size="10" fill="#27ae60">25 نقطة</text>
+  <rect x="410" y="245" width="310" height="80" rx="5" fill="#fff" stroke="#e0e0e0" stroke-width="1"/>
+  <rect x="100" y="345" width="270" height="22" rx="3" fill="#f8f9fa"/>
+  <text x="110" y="361" font-family="Arial, sans-serif" font-size="11" fill="#2c3e50" font-weight="bold">تقرير الأسبوع الأول</text>
+  <text x="300" y="361" font-family="Arial, sans-serif" font-size="10" fill="#f39c12">بانتظار المراجعة</text>
+  <rect x="100" y="373" width="270" height="22" rx="3" fill="#f8f9fa"/>
+  <text x="110" y="389" font-family="Arial, sans-serif" font-size="11" fill="#2c3e50" font-weight="bold">تسليم المشروع النهائي</text>
+  <text x="300" y="389" font-family="Arial, sans-serif" font-size="10" fill="#f39c12">بانتظار المراجعة</text>
+  <text x="430" y="270" font-family="Arial, sans-serif" font-size="12" fill="#2c3e50" font-weight="bold">📊 إحصائياتك</text>
+  <rect x="430" y="285" width="90" height="40" rx="5" fill="#3498db" opacity="0.1"/>
+  <text x="475" y="305" font-family="Arial, sans-serif" font-size="16" fill="#3498db" text-anchor="middle" font-weight="bold">5</text>
+  <text x="475" y="320" font-family="Arial, sans-serif" font-size="9" fill="#3498db" text-anchor="middle">تم التسليم</text>
+  <rect x="530" y="285" width="90" height="40" rx="5" fill="#27ae60" opacity="0.1"/>
+  <text x="575" y="305" font-family="Arial, sans-serif" font-size="16" fill="#27ae60" text-anchor="middle" font-weight="bold">3</text>
+  <text x="575" y="320" font-family="Arial, sans-serif" font-size="9" fill="#27ae60" text-anchor="middle">مقبول</text>
+  <rect x="630" y="285" width="90" height="40" rx="5" fill="#e74c3c" opacity="0.1"/>
+  <text x="675" y="305" font-family="Arial, sans-serif" font-size="16" fill="#e74c3c" text-anchor="middle" font-weight="bold">1</text>
+  <text x="675" y="320" font-family="Arial, sans-serif" font-size="9" fill="#e74c3c" text-anchor="middle">مرفوض</text>
+  <rect x="60" y="440" width="680" height="25" rx="4" fill="#3498db" opacity="0.1"/>
+  <text x="400" y="457" font-family="Arial, sans-serif" font-size="11" fill="#2980b9" text-anchor="middle">👤 الصفحة الرئيسية للمستخدم تعرض المهام والإحصائيات</text>
+</svg>

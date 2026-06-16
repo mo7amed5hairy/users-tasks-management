@@ -10,17 +10,17 @@
 
 {{-- Stats Cards --}}
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-  <div class="stat" style="background:linear-gradient(135deg,#0ea5e9,#0284c7)">
-    <div class="l">نقاطي</div>
-    <div class="v">{{ number_format($user->points) }}</div>
-  </div>
   <div class="stat" style="background:linear-gradient(135deg,#10b981,#059669)">
-    <div class="l">حالة الحساب</div>
-    <div class="v">{{ $user->status === 'active' ? 'نشط' : 'غير نشط' }}</div>
+    <div class="l">✅ النقاط الإيجابية</div>
+    <div class="v">{{ number_format($positivePoints) }}</div>
   </div>
-  <div class="stat" style="background:linear-gradient(135deg,#f59e0b,#d97706)">
-    <div class="l">آخر معاملة</div>
-    <div class="v">{{ $transactions->first()?->created_at?->diffForHumans() ?? '—' }}</div>
+  <div class="stat" style="background:linear-gradient(135deg,#ef4444,#dc2626)">
+    <div class="l">❌ النقاط السلبية</div>
+    <div class="v">{{ number_format($negativePoints) }}</div>
+  </div>
+  <div class="stat" style="background:linear-gradient(135deg,#0ea5e9,#0284c7)">
+    <div class="l">⭐ نقاطي</div>
+    <div class="v">{{ number_format($user->points) }}</div>
   </div>
 </div>
 

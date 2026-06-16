@@ -70,12 +70,14 @@ Route::middleware('auth')->group(function () {
             Route::get('/{task}', [TaskController::class, 'show'])->name('show');
             Route::put('/{task}', [TaskController::class, 'update'])->name('update');
             Route::delete('/{task}', [TaskController::class, 'destroy'])->name('destroy');
+            Route::post('/{task}/respond', [TaskController::class, 'respond'])->name('respond');
         });
     });
 
     // User tasks
     Route::get('/tasks', [UserTaskController::class, 'index'])->name('tasks.index');
     Route::get('/tasks/{task}', [UserTaskController::class, 'show'])->name('tasks.show');
+    Route::post('/tasks/{task}/submit', [UserTaskController::class, 'submit'])->name('tasks.submit');
 
     // Notifications
     Route::prefix('notifications')->name('notifications.')->group(function () {
